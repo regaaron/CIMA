@@ -28,7 +28,7 @@ const products: Product[] = [
     categoria: "desengrasantes",
     descripcion:
       "Desengrasante concentrado para eliminar grasa en motores y mas.",
-    imagen: "../public/images/Eco-Green.jpg",
+    imagen: "/images/Eco-Green.jpg",
     // etiqueta: "Más solicitado",
   },
   {
@@ -36,7 +36,7 @@ const products: Product[] = [
     nombre: "Fast Cleaner",
     categoria: "desengrasantes",
     descripcion:"Desengrasante concentrado que elimina la suciedad y grasa dificil de remover.",
-    imagen: "../public/images/Fast-Cleaner.jpg",
+    imagen: "/images/Fast-Cleaner.jpg",
     // etiqueta: "Uso industrial",
   },
   {
@@ -44,7 +44,7 @@ const products: Product[] = [
     nombre: "BioClean",
     categoria: "limpieza",
     descripcion:"Detergente neutro con una alta versatilidad.",
-    imagen: "../public/images/BioClean.jpg",
+    imagen: "/images/BioClean.jpg",
     // etiqueta: "Limpieza profunda",
   },
   {
@@ -52,7 +52,7 @@ const products: Product[] = [
     nombre: "Germipino",
     categoria: "limpieza",
     descripcion: "Detergente completamente soluble en agua.",
-    imagen: "../public/images/Germipino.jpg",
+    imagen: "/images/Germipino.jpg",
     // etiqueta: "Concentrado",
   },
   {
@@ -60,7 +60,7 @@ const products: Product[] = [
     nombre: "Alucrom Plus",
     categoria: "desincrustantes",
     descripcion: "Se usa para eliminar incrustaciones en aluminio y acero inoxidable.",
-    imagen: "../public/images/Alucrom-Plus.jpg",
+    imagen: "/images/Alucrom-Plus.jpg",
     // etiqueta: "Uso general",
   },
   {
@@ -69,7 +69,7 @@ const products: Product[] = [
     categoria: "desincrustantes",
     descripcion:
       "Elimina las manchas de sarro en acero inoxidable 100%.",
-    imagen: "../public/images/Inox-Clean.jpg",
+    imagen: "/images/Inox-Clean.jpg",
     // etiqueta: "Uso profesional",
   },
   {
@@ -77,7 +77,7 @@ const products: Product[] = [
     nombre: "EC-100",
     categoria: "desincrustantes",
     descripcion: "Elimina el concreto de todo tipo de maquinaria y superficies.",
-    imagen: "../public/images/EC-100.jpg",
+    imagen: "/images/EC-100.jpg",
     // etiqueta: "Alto rendimiento",
   },
   {
@@ -85,7 +85,7 @@ const products: Product[] = [
     nombre: "Fresh Clean",
     categoria: "limpieza",
     descripcion: "Limpiadores multiusos para toda superficie que no este en contacto con los alimentos.",
-    imagen: "../public/images/Fresh-Clean.jpg",
+    imagen: "/images/Fresh-Clean.jpg",
     // etiqueta: "Industrial",
   },
   {

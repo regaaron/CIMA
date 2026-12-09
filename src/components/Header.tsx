@@ -9,7 +9,7 @@ export const Header = () => {
           className="flex items-center gap-3"
         >
           <img
-            src="../public/images/cima.jpg"
+            src="/images/cima.jpg"
             alt="Logo de CIMA"
             className="h-12 w-12 rounded-lg object-contain"
           />
