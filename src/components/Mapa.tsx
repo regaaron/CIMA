@@ -1,10 +1,10 @@
-import { MapPin, Clock, Navigation } from "lucide-react";
+import { MapPin,  Navigation } from "lucide-react";
 
 export const Mapa = () => {
   // Cambia esta dirección cuando tengas la ubicación definitiva
   const address = "Aguascalientes, Aguascalientes, México";
 
-  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+//   const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
