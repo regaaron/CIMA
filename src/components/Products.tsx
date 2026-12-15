@@ -1,12 +1,19 @@
 import { useState } from "react";
+import { ProductCarousel } from "./ProductCarousel";
 
+export interface ProductMedia {
+  type: "image" | "video";
+  src: string;
+}
 interface Product {
   slug: string;
   nombre: string;
   categoria: string;
   descripcion: string;
   imagen: string;
-//   etiqueta: string;
+  multimedia?: ProductMedia[];
+  etiqueta?: string;
+  presentaciones?: string[];
 }
 
 interface CatalogProps {
@@ -22,6 +29,32 @@ const filters = [
 ];
 
 const products: Product[] = [
+  // TODO: Este producto no lo tengo
+  {
+    slug: "Diamond-Shine",
+    nombre: "Diamond Shine",
+    categoria: "",
+    descripcion: "Pendiente",
+    imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+    presentaciones: ["250gr", "500gr", "1kg"],
+  },
+  //TODO: ESTE Producto no lo tengo
+  {
+    slug: "Brillarelle",
+    nombre: "Brillarelle",
+    categoria: "",
+    descripcion: "Pendiente",
+    imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+     multimedia: [
+    { type: "image", src: "/images/Eco-Green.jpg" },
+    { type: "image", src: "/images/BioClean.jpg" },
+    { type: "image", src: "/images/BioClean.jpg" },
+    { type: "image", src: "/images/BioClean.jpg" },
+    { type: "image", src: "/images/BioClean.jpg" },
+    { type: "video", src: "/images/inox-Clean.mp4" },
+  ],
+    presentaciones: ["1lt", "20lts", "200lts"],
+  },
   {
     slug: "Eco-Green",
     nombre: "EcoGreen",
@@ -29,97 +62,123 @@ const products: Product[] = [
     descripcion:
       "Desengrasante concentrado para eliminar grasa en motores y mas.",
     imagen: "/images/Eco-Green.jpg",
-    // etiqueta: "Más solicitado",
-  },
-  {
-    slug: "Fast-Clean",
-    nombre: "Fast Cleaner",
-    categoria: "desengrasantes",
-    descripcion:"Desengrasante concentrado que elimina la suciedad y grasa dificil de remover.",
-    imagen: "/images/Fast-Cleaner.jpg",
-    // etiqueta: "Uso industrial",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
   {
     slug: "BioClean",
     nombre: "BioClean",
     categoria: "limpieza",
-    descripcion:"Detergente neutro con una alta versatilidad.",
+    descripcion: "Detergente neutro con una alta versatilidad.",
     imagen: "/images/BioClean.jpg",
-    // etiqueta: "Limpieza profunda",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
   {
-    slug: "Germipino",
-    nombre: "Germipino",
-    categoria: "limpieza",
-    descripcion: "Detergente completamente soluble en agua.",
-    imagen: "/images/Germipino.jpg",
-    // etiqueta: "Concentrado",
+    slug: "Fast-Clean",
+    nombre: "Fast Cleaner",
+    categoria: "desengrasantes",
+    descripcion:
+      "Desengrasante concentrado que elimina la suciedad y grasa dificil de remover.",
+    imagen: "/images/Fast-Cleaner.jpg",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
   {
     slug: "Alucrom-Plus",
     nombre: "Alucrom Plus",
     categoria: "desincrustantes",
-    descripcion: "Se usa para eliminar incrustaciones en aluminio y acero inoxidable.",
+    descripcion:
+      "Se usa para eliminar incrustaciones en aluminio y acero inoxidable.",
     imagen: "/images/Alucrom-Plus.jpg",
-    // etiqueta: "Uso general",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
   {
     slug: "InoxClean",
     nombre: "InoxClean",
     categoria: "desincrustantes",
-    descripcion:
-      "Elimina las manchas de sarro en acero inoxidable 100%.",
-    imagen: "/images/Inox-Clean.jpg",
-    // etiqueta: "Uso profesional",
+    descripcion: "Elimina las manchas de sarro en acero inoxidable 100%.",
+    imagen: "/images/inox-Clean.jpg",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
   {
     slug: "EC-100",
     nombre: "EC-100",
     categoria: "desincrustantes",
-    descripcion: "Elimina el concreto de todo tipo de maquinaria y superficies.",
+    descripcion:
+      "Elimina el concreto de todo tipo de maquinaria y superficies.",
     imagen: "/images/EC-100.jpg",
-    // etiqueta: "Alto rendimiento",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
+  // TODO: Este producto no lo tengo
   {
-    slug: "Fresh-Clean",
-    nombre: "Fresh Clean",
-    categoria: "limpieza",
-    descripcion: "Limpiadores multiusos para toda superficie que no este en contacto con los alimentos.",
-    imagen: "/images/Fresh-Clean.jpg",
-    // etiqueta: "Industrial",
+    slug: "Quita-Goma",
+    nombre: "Quita Goma",
+    categoria: "",
+    descripcion: "Pendiente",
+    imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+    presentaciones: ["250ml", "1lts", "5lts", "20lts"],
   },
+  // TODO: No tengo Imagen
   {
     slug: "Biocida",
     nombre: "Biocida",
     categoria: "desinfectantes",
-    descripcion: "Actua como desinfectante, germicida de microorganismos presentes.",
-    imagen: "https://placehold.co/600x450?text=Producto+9",
-    // etiqueta: "Concentrado",
+    descripcion:
+      "Actua como desinfectante, germicida de microorganismos presentes.",
+    imagen: "/images/BioCida.jpg",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
+  // TODO: Este producto no lo tengo
+  {
+    slug: "Linea-Automotriz",
+    nombre: "Linea Automotriz",
+    categoria: "",
+    descripcion: "Pendiente",
+    imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+    presentaciones: ["250ml", "1lts", "5lts", "20lts"],
+  },
+  // TODO: No tengo imagen
   {
     slug: "Crema-Para-Mecanicos",
     nombre: "Crema para mecanicos",
     categoria: "limpieza",
-    descripcion: "Efectivo limpiador para las manos en el trabajo  auttomotriz.",
-    imagen: "https://placehold.co/600x450?text=Producto+10",
-    // etiqueta: "Multiusos",
+    descripcion:
+      "Efectivo limpiador para las manos en el trabajo  auttomotriz.",
+    imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+    presentaciones: ["1lt", "20lts", "200lts"],
   },
-  {
-    slug: "Glass-Shine",
-    nombre: "Glass Shine",
-    categoria: "limpieza",
-    descripcion: "Limpiador profundo en superficies como vidrios, cristales etc.",
-    imagen: "https://placehold.co/600x450?text=Producto+11",
-    // etiqueta: "Profesional",
-  },
-  {
-    slug: "Gemicida",
-    nombre: "Gemicida",
-    categoria: "desinfectantes",
-    descripcion:"Es un sanitizante con una amplia gama de aplicaciones.",
-    imagen: "https://placehold.co/600x450?text=Producto+12",
-    // etiqueta: "Uso industrial",
-  },
+  // //TODO: Esto no supe que onda me sobran
+  // {
+  //   slug: "Fresh-Clean",
+  //   nombre: "Fresh Clean",
+  //   categoria: "limpieza",
+  //   descripcion: "Limpiadores multiusos para toda superficie que no este en contacto con los alimentos.",
+  //   imagen: "/images/Fresh-Clean.jpg",
+  // },
+
+  // {
+  //   slug: "Gemicida",
+  //   nombre: "Gemicida",
+  //   categoria: "desinfectantes",
+  //   descripcion:"Es un sanitizante con una amplia gama de aplicaciones.",
+  // imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+
+  // },
+  //  {
+  //   slug: "Germipino",
+  //   nombre: "Germipino",
+  //   categoria: "limpieza",
+  //   descripcion: "Detergente completamente soluble en agua.",
+  //   imagen: "/images/Germipino.jpg",
+
+  // },
+  // {
+  //   slug: "Glass-Shine",
+  //   nombre: "Glass Shine",
+  //   categoria: "limpieza",
+  //   descripcion:
+  //     "Limpiador profundo en superficies como vidrios, cristales etc.",
+  //   imagen: "https://placehold.co/600x450?text=Imagen+no+disponible",
+
+  // },
 ];
 
 export const Products = ({ onSelect }: CatalogProps) => {
@@ -188,17 +247,13 @@ export const Products = ({ onSelect }: CatalogProps) => {
               key={product.slug}
               className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:flex-row"
             >
-              {/* Imagen */}
+              {/* Carrusel */}
               <div className="relative aspect-[4/5] overflow-hidden bg-gray-100 sm:aspect-auto sm:w-2/5 sm:shrink-0">
-                <img
-                  src={product.imagen}
-                  alt={product.nombre}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                <ProductCarousel
+                  media={product.multimedia || [{ type: "image", src: product.imagen }]}
+                  name={product.nombre}
                 />
-                {/* <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-blue-700 shadow-sm backdrop-blur">
-                  {product.etiqueta}
-                </span> */}
+                
               </div>
 
               {/* Información */}
@@ -214,6 +269,27 @@ export const Products = ({ onSelect }: CatalogProps) => {
                 <p className="mb-6 leading-relaxed text-gray-500">
                   {product.descripcion}
                 </p>
+
+                {/* Presentaciones */}
+                {product.presentaciones &&
+                  product.presentaciones.length > 0 && (
+                    <div className="mb-6">
+                      <span className="mb-3 block text-xs font-bold uppercase tracking-wider text-gray-400">
+                        Presentaciones disponibles
+                      </span>
+
+                      <div className="flex flex-wrap gap-2">
+                        {product.presentaciones.map((presentacion) => (
+                          <span
+                            key={presentacion}
+                            className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700"
+                          >
+                            {presentacion}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                 <button
                   type="button"
