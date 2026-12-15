@@ -1,20 +1,22 @@
-import { MapPin,  Navigation } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 
 export const Mapa = () => {
-  // Cambia esta dirección cuando tengas la ubicación definitiva
+  // Cambia esto por la ubicación principal o el texto que quieras mostrar
   const address = "Aguascalientes, Aguascalientes, México";
-
-//   const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
+  // Link al mapa completo en My Maps (se abre en pantalla grande)
+  const fullMapUrl =
+    "https://www.google.com/maps/d/viewer?mid=19vM1N99wzCVnflniygpkv-YSe51O0d8";
+
   return (
-    <section id="ubicacion" className="bg-[#EDF6F7]  px-6 py-20">
+    <section id="ubicacion" className="bg-[#EDF6F7] px-6 py-20">
       <div className="mx-auto max-w-7xl">
         {/* Encabezado */}
         <div className="mb-12">
           <span className="mb-3 block text-sm font-bold uppercase tracking-widest text-blue-600">
-            Encuéntranos
+            Distribuidores
           </span>
 
           <h2 className="text-3xl font-bold leading-tight text-gray-900 md:text-5xl">
@@ -25,13 +27,13 @@ export const Mapa = () => {
         </div>
 
         {/* Contenido */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-3">
           {/* Información */}
-          <div className="space-y-8">
+          <div className="space-y-8 lg:col-span-1">
             <p className="max-w-lg text-lg leading-relaxed text-gray-500">
               En CIMA estamos listos para ayudarte a encontrar las mejores
-              soluciones de limpieza industrial. Visítanos o contáctanos para
-              recibir atención personalizada.
+              soluciones de limpieza industrial. Encuentra tu distribuidor más
+              cercano y haz clic en cada punto para ver su información.
             </p>
 
             {/* Dirección */}
@@ -48,29 +50,38 @@ export const Mapa = () => {
               </div>
             </div>
 
-         
+            {/* Botones */}
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
+              >
+                <Navigation size={18} />
+                Cómo llegar
+              </a>
 
-            {/* Botón */}
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
-            >
-              <Navigation size={18} />
-              Cómo llegar
-              
-            </a>
+              <a
+                href={fullMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition-all hover:border-blue-600 hover:text-blue-600"
+              >
+                Ver mapa completo
+              </a>
+            </div>
           </div>
 
           {/* Mapa */}
-          <div className="h-[350px] overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm md:h-[450px]">
+          <div className="h-[400px] overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm md:h-[550px] lg:col-span-2">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10000.985660520624!2d-102.31405136524647!3d21.88328400602922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8429ee9469a24f55%3A0xfd03b02d3b057332!2sRudos%20Gotcha!5e0!3m2!1ses-419!2smx!4v1796841622696!5m2!1ses-419!2smx"
-              width="600"
-              height="450"
+              src="https://www.google.com/maps/d/embed?mid=19vM1N99wzCVnflniygpkv-YSe51O0d8&ehbc=2E312F"
+              title="Mapa de distribuidores"
+              className="h-full w-full border-0"
               loading="lazy"
-            ></iframe>
+              allowFullScreen
+            />
           </div>
         </div>
       </div>

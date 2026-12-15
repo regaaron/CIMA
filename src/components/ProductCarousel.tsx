@@ -11,6 +11,29 @@ export const ProductCarousel = ({ media, name }: ProductCarouselProps) => {
 
   const hasMultipleImages = media.length > 1;
 
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStart === null) return;
+
+    const touchEnd = e.changedTouches[0].clientX;
+    const difference = touchStart - touchEnd;
+
+    if (Math.abs(difference) > 50) {
+      if (difference > 0) {
+        next(); // Deslizar a la izquierda
+      } else {
+        previous(); // Deslizar a la derecha
+      }
+    }
+
+    setTouchStart(null);
+  };
+
   const previous = () => {
     setCurrent((prev) => (prev === 0 ? media.length - 1 : prev - 1));
   };
@@ -20,7 +43,11 @@ export const ProductCarousel = ({ media, name }: ProductCarouselProps) => {
   };
 
   return (
-    <div className="group/carousel relative h-full w-full overflow-hidden bg-gray-100">
+    <div
+      className="group/carousel relative h-full w-full overflow-hidden bg-gray-100 touch-pan-y"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       {media[current].type === "image" ? (
         <img
           src={media[current].src}
