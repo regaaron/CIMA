@@ -87,7 +87,7 @@ export const ProductCarousel = ({ media, name }: ProductCarouselProps) => {
           </button>
 
           {/* Indicadores */}
-          <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+          {/* <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
             {media.map((_, index) => (
               <button
                 key={index}
@@ -102,7 +102,7 @@ export const ProductCarousel = ({ media, name }: ProductCarouselProps) => {
                 }`}
               />
             ))}
-          </div>
+          </div> */}
 
           {/* Contador */}
           <span className="absolute right-3 top-3 rounded-full bg-black/50 px-3 py-1 text-xs font-medium text-white">
